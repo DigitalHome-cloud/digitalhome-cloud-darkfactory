@@ -212,6 +212,8 @@ git checkout stage
   - 0018: A home has one live configuration, planning options and legacy versions (`<homeId>-MMMM-mmmm`; a minted, meaningless `homeId`)
   - 0019: A home vault for photos and documents, grouped by configuration version
   - 0020: Two kinds of edge: a pro edge serves a person's homes (no home link), a devops edge one home
+  - 0021: A home's inventory on @dlab5/inventory (shared with Maker-5): one catalogue per rec:Organization, places down to the twin's rooms, DHC labels
+  - 0022: claude.ai reaches a person's homes and their twins as that person (MCP server in core, `dhc-claude` client)
 
 ## Deployment
 
