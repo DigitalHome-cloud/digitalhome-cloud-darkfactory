@@ -216,6 +216,7 @@ git checkout stage
   - 0022: claude.ai reaches a person's homes and their twins as that person (MCP server in core, `dhc-claude` client)
   - 0023: An organisation's catalogue kept in step with Maker-5 article by article (`sync` switch, device-flow link, token in Secrets Manager, 15-minute run)
   - 0024: Every label is made in DHC (Portal BUILD → Labels: Maker-5's designer, symbols and queue copied; board labels built from the configuration graph; the pro edge prints none)
+  - 0025: A home's spaces are designed in the Portal (`/spaces`: outline, guide, plan per level), by rules generated from the T-Box; ops into a planning option, the same for claude.ai's spatial tools
 
 ## Deployment
 
