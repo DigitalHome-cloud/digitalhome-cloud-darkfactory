@@ -214,6 +214,7 @@ git checkout stage
   - 0020: Two kinds of edge: a pro edge serves a person's homes (no home link), a devops edge one home
   - 0021: A home's inventory on @dlab5/inventory (shared with Maker-5): one catalogue per rec:Organization, places down to the twin's rooms, DHC labels
   - 0022: claude.ai reaches a person's homes and their twins as that person (MCP server in core, `dhc-claude` client)
+  - 0023: An organisation's catalogue kept in step with Maker-5 article by article (`sync` switch, device-flow link, token in Secrets Manager, 15-minute run)
 
 ## Deployment
 
