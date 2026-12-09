@@ -228,7 +228,10 @@ this against each property's declared `rdfs:range`.
 3. **Check every term exists before you type it.** For each class/property,
    grep `schema/tbox/dhc-core.ttl`. A term that is only in `schema/draft/` is
    **not** usable — it must be promoted first, and that is
-   `dhc-ontology-explorer`'s job. Never invent a term inline.
+   `dhc-ontology-explorer`'s job: draft it in `schema/draft/`, then
+   `python3 py-tools/ontology_explorer.py --promote dhc:<Term>` from
+   `repos/core` ("Adding terms for a feature" there). Never invent a term
+   inline, and never hand-edit `schema/tbox/`.
 4. **Model top-down**: site/spaces (REC) → delivery → generation (Brick) →
    board + protection → circuits (`dhc:Circuit`) → conductors (223P) → loads →
    automation.

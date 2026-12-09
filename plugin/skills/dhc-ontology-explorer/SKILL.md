@@ -1,6 +1,6 @@
 ---
 name: dhc-ontology-explorer
-description: Designing, using, and extending repos/core/py-tools/ontology_explorer.py — the interactive T-Box curator that owns the four-file DHC schema split (Brick+extensions baseline, dhc-core.ttl, dhc-app-metadata.ttl, plus their drafts). Trigger this skill whenever the user is running the explorer (promote / delete / purge / annotation review), debugging its prompts, adding a new owl:AnnotationProperty to dhc-app-metadata.ttl, wiring a new prompt type (enum, boolean, language-tagged), or asking why a triple lands in dhc-core vs dhc-app-metadata. Also triggers for "promote a class", "review annotations interactively", "(D·A)" location flags, the APP_ANNOTATION_PREDS auto-discovery mechanism, and ENUM_CHOICES extensions. Do NOT trigger for SHACL norm authoring or A-Box instance work — those have their own skills.
+description: Designing, using, and extending repos/core/py-tools/ontology_explorer.py — the interactive T-Box curator that owns the four-file DHC schema split (Brick+extensions baseline, dhc-core.ttl, dhc-app-metadata.ttl, plus their drafts). Trigger this skill whenever the user is running the explorer (promote / delete / purge / annotation review), debugging its prompts, adding a new owl:AnnotationProperty to dhc-app-metadata.ttl, wiring a new prompt type (enum, boolean, language-tagged), or asking why a triple lands in dhc-core vs dhc-app-metadata. Also triggers whenever a feature needs a new or changed T-Box term (a class, property or individual in dhc-core.ttl / dhc-app-metadata.ttl) — even when the task is about something else (spaces, the catalogue, templates): the term is drafted and then promoted with --promote, never hand-edited into schema/tbox. Also triggers for "promote a class", "review annotations interactively", "(D·A)" location flags, the APP_ANNOTATION_PREDS auto-discovery mechanism, and ENUM_CHOICES extensions. Do NOT trigger for SHACL norm authoring or A-Box instance work — those have their own skills.
 ---
 
 # DHC Ontology Explorer
@@ -16,6 +16,11 @@ truth for those writes, and to make extending it predictable.
 
 Trigger on any of:
 
+- **a feature needs a new or changed T-Box term** — a class, a property or an
+  individual for `dhc-core.ttl` / `dhc-app-metadata.ttl`, whatever the task is
+  about (spaces, the electrical catalogue, templates, the MCP). Follow
+  "Adding terms for a feature" below: draft, then `--promote`. Never write
+  them into `schema/tbox/` by hand.
 - "promote class X to tbox" / "delete dhc:Foo" / "purge dhc:Bar everywhere"
 - "review annotations interactively" / "the explorer prompt for designView"
 - adding a new `owl:AnnotationProperty` under `dhc:` (it must land in
@@ -377,6 +382,51 @@ For [4] specifically:
 
 Always re-serializes and re-parses afterwards (`_reload()`), so the in-memory
 graph stays in sync with disk.
+
+## Adding terms for a feature — draft, `--promote`, regenerate
+
+The usual case for an agent: a feature (a page, an MCP tool, a template)
+needs terms the T-Box does not have yet. Do it in this order, from
+`repos/core`:
+
+1. **Draft.** Write the domain triples (class, `rdfs:subClassOf`,
+   `rdfs:domain`/`rdfs:range`, the `@en` label and comment, individuals) into
+   `schema/draft/dhc-core.ttl`, and the overlay (`@de`/`@fr` labels,
+   `dhc:designView`, other app annotations) into
+   `schema/draft/dhc-app-metadata.ttl`. `schema/draft/` is gitignored and
+   may not exist yet: create it, and start each draft with the prefix header
+   shown above. Reuse an existing `dhc:` term, or a
+   Brick/REC/223P one, before minting a new one; anchor classes to an upstream
+   class (tests/tbox/core-schema.test.js checks the electrical anchors).
+2. **Promote every subject** — classes, properties *and* individuals; a class
+   promotion does not carry its properties along (see "Subjects, not just
+   classes"):
+   ```bash
+   python3 py-tools/ontology_explorer.py \
+     --promote dhc:MiniatureCircuitBreaker --promote dhc:tripCurve --promote dhc:Country_DE
+   ```
+   Exit code `2` means a subject was not found in the draft — fix the draft
+   and run it again (it is idempotent).
+3. **Check the result.** `git diff schema/` shows the new triples under the
+   right view banner and an emptier draft. The serializer may re-sort a file
+   it rewrites; the graph is what counts (say so in the commit message).
+   `--scan` must list none of your new entities as missing `designView`,
+   `@de` or `@fr`.
+4. **Regenerate what is copied from the T-Box** into the Lambdas and tests,
+   then run the suite (`npx vitest run`; only the known `norm-editions`
+   failures may fail):
+   ```bash
+   node scripts/sync-template-shapes.mjs     # template validator's norm shapes
+   node scripts/mcp-concepts.mjs             # the MCP's concepts
+   node scripts/spatial-rules.mjs            # the Portal's and MCP's spatial rules
+   node scripts/catalogue-shapes.mjs && node scripts/sync-market-shapes.mjs   # market shapes, families, ranges
+   ```
+
+Not the explorer's: the vendor T-Boxes `schema/vendors/<seller>.ttl` (their
+own namespaces, hand-written), the marketplace and template vocabularies under
+`schema/market/` and `schema/templates/`, and the C-Box shapes under
+`schema/cbox/`. They still refer only to `dhc:` terms that went through the
+steps above.
 
 ## Scripted curation — `--promote` / `--purge` (use these, not piped stdin)
 
