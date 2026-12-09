@@ -1,6 +1,6 @@
 # ADR 0025: A home's spaces are designed in the Portal, by the ontology's rules
 
-Status: Accepted · 2026-12-08
+Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address)
 
 ## Context
 
@@ -14,33 +14,59 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
 
 1. **The spaces are designed in the Portal, at `/spaces`** (DESIGN → Build environment).
    - An outline: the home, then its buildings and outdoor areas, then levels, then rooms. A form beside it holds a space's name, type, place and fields, and lists what is located in it.
-   - A first-time guide asks four questions (kind of house, levels, rooms per level, outdoor areas) and makes the outline in one change.
-   - An optional plan per level: room outlines in metres, kept as `dhc:planGeometry`, with the area following as `dhc:floorAreaM2`.
+   - A first-time guide asks four questions (kind of house, levels, rooms per level, outdoor areas) and makes the outline in one change. It is offered only for a home with no building and no open variant. The page opens the newest open variant.
+   - An optional plan per level, in metres on a 10 cm grid, with zoom, pan and full screen. It shows:
+     - **rooms:** their outlines, kept as `dhc:planGeometry`, with the area following as `dhc:floorAreaM2`;
+     - **walls:** drawn from the outlines, not stored. An edge another room shares is an inner wall (12 cm); any other edge is an outer wall (25 cm);
+     - **doors and windows** in the walls;
+     - **devices and points** located in each room, placed by dragging them inside it.
 2. **The rules come from the T-Box, in one place.**
    - `dhc:offeredInSpaces true` marks the classes offered. A class's kind follows from its superclass (`rec:Site`, `rec:Building`, `rec:OutdoorSpace`, `rec:Level`, `rec:Room`).
    - A home holds buildings and outdoor areas, a building holds levels, and a level holds rooms.
    - A class's fields are the `dhc:` datatype properties whose domain is the class or one of its superclasses.
    - `repos/core/scripts/spatial-rules.mjs` generates `amplify/functions/spatial-shared/rules.generated.ts`; a test keeps the two in step.
-   - New T-Box terms: `dhc:Kitchen` (REC has no home kitchen), `dhc:levelNumber`, `dhc:elevationM`, `dhc:floorAreaM2` and `dhc:planGeometry`.
+   - New T-Box terms:
+     - `dhc:Kitchen` (REC has no home kitchen);
+     - `dhc:levelNumber`, `dhc:elevationM`, `dhc:floorAreaM2` and `dhc:planGeometry`;
+     - `dhc:planPosition`: a device's or point's spot, a JSON `[x, y]`;
+     - `dhc:planOpening`: a door's or window's centre and width, a JSON `{"at": [x, y], "width": w}`.
+   - Doors and windows are REC's `rec:Door` and `rec:Window`, located in their room with `rec:locatedIn`. The older `dhc:Door` is not used.
 3. **Changes are ops, applied in the cloud.**
-   - `spatial-shared/spatial.ts` reads a configuration graph as a tree and applies ops: add, set, rename, retype, move, remove and geometry.
+   - `spatial-shared/spatial.ts` reads a configuration graph as a tree and applies ops:
+     - for spaces: add, set, rename, retype, move, remove and geometry;
+     - for devices and points: place;
+     - for doors and windows: addOpening, moveOpening and removeOpening.
    - The ops are applied all or none. They touch only spatial triples and write `rec:hasPart` / `rec:isPartOf` both ways.
    - A space that holds others, or that devices or points are located in, is not removed; the refusal names them.
-   - New spaces are minted under the home's minted homeId (ADR 0018).
-4. **The result is A-Box Turtle in a planning option.**
-   - The configurations function serves `homeSpaces` (a version or option as a tree) and `changeHomeSpaces` (ops into an option, checked against `baseVersion`).
-   - The first change from the live configuration makes a new option.
-   - The spaces enter the home's twin when the option is promoted (ADR 0018).
-5. **claude.ai follows the same rules.** The MCP's `spaces`, `spatial_types`, `add_space`, `change_space`, `remove_space` and `change_spaces` tools call the same two fields; a chat writes no spatial Turtle itself. Making the option live stays as it is (ADR 0022).
+   - A room's doors and windows don't count as what is in it, and they go with it when it is removed.
+   - New spaces and openings are minted under the home's minted homeId (ADR 0018).
+4. **The result is A-Box Turtle in a planning variant.**
+   - The configurations function serves `homeSpaces` (a version or variant as a tree) and `changeHomeSpaces` (ops into a variant, checked against `baseVersion`).
+   - The first change from the live configuration makes a new variant.
+   - **A home with no configuration yet:** its first change seeds 0001-0000 holding only the home itself, and the rest goes into a variant.
+   - **A live version is never changed.** A change always makes a new version: a major one when a variant is promoted, or a minor one for additions only (ADR 0018).
+   - **Promotion** puts the spaces into the home's twin. It can be done:
+     - on Configurations, with "Make live" and a second click to confirm;
+     - from an edge;
+     - from claude.ai, on professional plans and for admins.
+5. **claude.ai follows the same rules.**
+   - The MCP's `spaces`, `spatial_types`, `add_space`, `change_space`, `remove_space` and `change_spaces` tools call the same two fields. `change_spaces` also takes the plan's ops. A chat writes no spatial Turtle itself.
+   - The connector's address is stable: `mcp.digitalhome.cloud` on main, `stage-mcp.digitalhome.cloud` on stage.
+     - It is the OAuth resource identifier, so it must not change when the function is made again.
+     - An HTTP API with a regional custom domain carries every path to the function. Core's CDK makes the certificate and the records in the account's Route 53 zone, as for `stage-api`. Sandboxes keep the Function URL.
+     - The Portal shows it under Settings → Link Claude AI, from the backend's `custom.mcp_url`.
 6. **The Blockly spatial workspace is retired for this.** It stays in `repos/core/blockly/` as a reference; its plan geometry was ported to the Portal (`src/spaces/plan.ts`).
 
 ## Consequences
 
 - Rooms the pro edge wrote with a text level are shown as "on no level". A suggestion offers to add the levels and move the rooms onto them.
-- **A pro edge publish replaces the whole configuration graph.** Levels and plans made in the Portal are lost on the next publish unless the edge reads the live configuration first. Until the pro edge pulls before it publishes, spaces are best designed before the electrical work is published from the edge, or published again from the Portal's option.
+- **A pro edge publish replaces the whole configuration graph.** Levels, plans, doors and windows made in the Portal are lost on the next publish unless the edge reads the live configuration first. Until the pro edge pulls before it publishes, spaces are best designed before the electrical work is published from the edge, or published again from the Portal's variant.
 - The Designer's spatial view is no longer linked from the Portal.
-- The plan is a sketch on a 10 cm grid: it is not a building survey and has no walls, doors or windows yet.
+- The plan is a sketch, not a building survey.
+  - Walls are drawn from the outlines and stored nowhere: there are no `rec:Wall` nodes yet.
+  - Spots and openings are absolute on the level's grid. Moving a room moves its placed items and openings with it; reshaping it does not.
+- A claude.ai connector made with the earlier Function URL has to be added again once, with the new address.
 
 ## Related
 
-- ADR 0012 (modular ontology), ADR 0018 (configurations, homeId), ADR 0022 (claude.ai), ADR 0024 (labels).
+- ADR 0012 (modular ontology), ADR 0015 (auth domains), ADR 0018 (configurations, homeId), ADR 0022 (claude.ai), ADR 0024 (labels).
