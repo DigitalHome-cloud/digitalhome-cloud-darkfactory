@@ -1,6 +1,6 @@
 # ADR 0025: A home's spaces are designed in the Portal, by the ontology's rules
 
-Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address)
+Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address; several buildings, large outdoor areas with zones, the site plan)
 
 ## Context
 
@@ -14,7 +14,8 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
 
 1. **The spaces are designed in the Portal, at `/spaces`** (DESIGN → Build environment).
    - An outline: the home, then its buildings and outdoor areas, then levels, then rooms. A form beside it holds a space's name, type, place and fields, and lists what is located in it.
-   - A first-time guide asks four questions (kind of house, levels, rooms per level, outdoor areas) and makes the outline in one change. It is offered only for a home with no building and no open variant. The page opens the newest open variant.
+   - A first-time guide asks five questions (kind of house, levels, rooms per level, other buildings, outdoor areas) and makes the outline in one change. It is offered only for a home with no building and no open variant. The page opens the newest open variant.
+   - **A site plan** of the home's plot: its buildings and outdoor areas as outlines, on a 5 m grid. An outdoor area's zones are drawn over it and move with it. Devices and points located in an outdoor area are placed there as in a room. The site plan has no walls, doors or windows.
    - An optional plan per level, in metres on a 10 cm grid, with zoom, pan and full screen. It shows:
      - **rooms:** their outlines, kept as `dhc:planGeometry`, with the area following as `dhc:floorAreaM2`;
      - **walls:** drawn from the outlines, not stored. An edge another room shares is an inner wall (12 cm); any other edge is an outer wall (25 cm);
@@ -22,14 +23,20 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
      - **devices and points** located in each room, placed by dragging them inside it.
 2. **The rules come from the T-Box, in one place.**
    - `dhc:offeredInSpaces true` marks the classes offered. A class's kind follows from its superclass (`rec:Site`, `rec:Building`, `rec:OutdoorSpace`, `rec:Level`, `rec:Room`).
-   - A home holds buildings and outdoor areas, a building holds levels, and a level holds rooms.
+   - A home holds buildings and outdoor areas, a building holds levels, and a level holds rooms. **An outdoor area holds outdoor areas, its zones**: a permaculture garden its beds, herb spiral, pond and compost area; a pool area its pool.
+   - **A home may have several buildings.** Each building stands directly on the home, never inside an outdoor area: a greenhouse in the garden is a building on the site, its place shown on the site plan. A building in an area would be `rec:hasPart` between a `rec:OutdoorSpace` and a `rec:Building`, which REC does not have.
+   - A class's group is its nearest offered superclass. The guide uses it to tell outbuildings (`dhc:Outbuilding` and its subclasses) from houses.
    - A class's fields are the `dhc:` datatype properties whose domain is the class or one of its superclasses.
    - `repos/core/scripts/spatial-rules.mjs` generates `amplify/functions/spatial-shared/rules.generated.ts`; a test keeps the two in step.
    - New T-Box terms:
      - `dhc:Kitchen` (REC has no home kitchen);
      - `dhc:levelNumber`, `dhc:elevationM`, `dhc:floorAreaM2` and `dhc:planGeometry`;
      - `dhc:planPosition`: a device's or point's spot, a JSON `[x, y]`;
-     - `dhc:planOpening`: a door's or window's centre and width, a JSON `{"at": [x, y], "width": w}`.
+     - `dhc:planOpening`: a door's or window's centre and width, a JSON `{"at": [x, y], "width": w}`;
+     - outbuildings: `dhc:Outbuilding` with `DetachedGarage`, `Carport`, `GardenShed`, `Greenhouse`, `PoolHouse`, `Barn` and `AnimalShelter`;
+     - outdoor areas: `PermacultureGarden`, `KitchenGarden`, `Orchard`, `FoodForest` and `Lawn` (gardens); `Meadow`, `Woodland`, `PoolArea`, `Courtyard`, `Driveway`, `ParkingArea`, `PlayArea` and `GardenPath`;
+     - zones, which may also stand on their own: `GardenBed` (with `RaisedBed` and `HerbSpiral`), `WaterBody` (with `SwimmingPool` and `Pond`), `Swale`, `CompostArea` and `AnimalRun`;
+     - their fields: `dhc:permacultureZone` (0 to 5) and `dhc:sunExposure` on any outdoor area, `dhc:irrigated` on a garden, `dhc:waterVolumeM3` on a water body and `dhc:heated` on a pool.
    - Doors and windows are REC's `rec:Door` and `rec:Window`, located in their room with `rec:locatedIn`. The older `dhc:Door` is not used.
 3. **Changes are ops, applied in the cloud.**
    - `spatial-shared/spatial.ts` reads a configuration graph as a tree and applies ops:
@@ -62,6 +69,8 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
 - Rooms the pro edge wrote with a text level are shown as "on no level". A suggestion offers to add the levels and move the rooms onto them.
 - **A pro edge publish replaces the whole configuration graph.** Levels, plans, doors and windows made in the Portal are lost on the next publish unless the edge reads the live configuration first. Until the pro edge pulls before it publishes, spaces are best designed before the electrical work is published from the edge, or published again from the Portal's variant.
 - The Designer's spatial view is no longer linked from the Portal.
+- A garden's equipment (irrigation valves, pumps, lights, a pool's pump and heater) is located in its area or zone with `rec:locatedIn`, like a room's devices, so the electrical design can reach it.
+- The site plan and the level plans are separate drawings: nothing aligns a building's footprint with its levels' rooms yet.
 - The plan is a sketch, not a building survey.
   - Walls are drawn from the outlines and stored nowhere: there are no `rec:Wall` nodes yet.
   - Spots and openings are absolute on the level's grid. Moving a room moves its placed items and openings with it; reshaping it does not.
