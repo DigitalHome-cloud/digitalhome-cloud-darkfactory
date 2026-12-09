@@ -1,6 +1,6 @@
 ---
 name: dhc-ontology-explorer
-description: Designing, using, and extending repos/core/py-tools/ontology_explorer.py — the interactive T-Box curator that owns the four-file DHC schema split (Brick+extensions baseline, dhc-core.ttl, dhc-app-metadata.ttl, plus their drafts). Trigger this skill whenever the user is running the explorer (promote / delete / purge / annotation review), debugging its prompts, adding a new owl:AnnotationProperty to dhc-app-metadata.ttl, wiring a new prompt type (enum, boolean, language-tagged), or asking why a triple lands in dhc-core vs dhc-app-metadata. Also triggers whenever a feature needs a new or changed T-Box term (a class, property or individual in dhc-core.ttl / dhc-app-metadata.ttl) — even when the task is about something else (spaces, the catalogue, templates): the term is drafted and then promoted with --promote, never hand-edited into schema/tbox. Also triggers for "promote a class", "review annotations interactively", "(D·A)" location flags, the APP_ANNOTATION_PREDS auto-discovery mechanism, and ENUM_CHOICES extensions. Do NOT trigger for SHACL norm authoring or A-Box instance work — those have their own skills.
+description: Designing, using, and extending repos/core/py-tools/ontology_explorer.py — the interactive T-Box curator that owns the four-file DHC schema split (Brick+extensions baseline, dhc-core.ttl, dhc-app-metadata.ttl, plus their drafts). Trigger this skill whenever the user is running the explorer (promote / delete / purge / annotation review), debugging its prompts, adding a new owl:AnnotationProperty to dhc-app-metadata.ttl, wiring a new prompt type (enum, boolean, language-tagged), or asking why a triple lands in dhc-core vs dhc-app-metadata. Also triggers for proposals of new terms from claude.ai (propose_terms, scripts/term-proposals.mjs), and whenever a feature needs a new or changed T-Box term (a class, property or individual in dhc-core.ttl / dhc-app-metadata.ttl) — even when the task is about something else (spaces, the catalogue, templates): the term is drafted and then promoted with --promote, never hand-edited into schema/tbox. Also triggers for "promote a class", "review annotations interactively", "(D·A)" location flags, the APP_ANNOTATION_PREDS auto-discovery mechanism, and ENUM_CHOICES extensions. Do NOT trigger for SHACL norm authoring or A-Box instance work — those have their own skills.
 ---
 
 # DHC Ontology Explorer
@@ -420,7 +420,20 @@ needs terms the T-Box does not have yet. Do it in this order, from
    node scripts/mcp-concepts.mjs             # the MCP's concepts
    node scripts/spatial-rules.mjs            # the Portal's and MCP's spatial rules
    node scripts/catalogue-shapes.mjs && node scripts/sync-market-shapes.mjs   # market shapes, families, ranges
+   node scripts/tbox-terms.mjs               # the terms a proposal is checked against
    ```
+
+**Terms proposed from claude.ai.** claude.ai cannot change the T-Box: its
+`propose_terms` tool (MCP, `proposeTerms` in AppSync) checks the Turtle and
+keeps it as a proposal under `ontology/proposals/` in the storage bucket. A
+keeper takes one through the same steps:
+
+```bash
+node scripts/term-proposals.mjs list --bucket <storage bucket>
+node scripts/term-proposals.mjs pull tp-20261209-0a1b2c3d --bucket <…>   # appends to schema/draft/dhc-core.ttl, prints --promote
+# review the draft: add @de/@fr labels and designView, fix what is wrong, then steps 2–4
+node scripts/term-proposals.mjs mark tp-20261209-0a1b2c3d pulled --bucket <…>    # or declined
+```
 
 Not the explorer's: the vendor T-Boxes `schema/vendors/<seller>.ttl` (their
 own namespaces, hand-written), the marketplace and template vocabularies under
