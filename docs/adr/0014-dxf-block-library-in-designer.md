@@ -1,6 +1,6 @@
 # ADR 0014: DXF block library lives in the Designer repo
 
-Status: Accepted · 2026-04-15
+Status: Superseded by ADR 0030 · 2026-12-12 (accepted 2026-04-15)
 
 ## Context
 

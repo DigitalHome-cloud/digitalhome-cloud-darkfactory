@@ -38,7 +38,7 @@ Each sub-repo has its own `CLAUDE.md` with app-specific details. **Always read t
 |-----|------|------|----------------|-----------|
 | Core | `repos/core/` | — | — | `repos/core/CLAUDE.md` |
 | Portal | `repos/portal/` | 8000 | `portal.digitalhome.cloud` | `repos/portal/CLAUDE.md` |
-| Designer | `repos/designer/` | 8001 | `designer.digitalhome.cloud` | `repos/designer/CLAUDE.md` |
+| Designer (retired, ADR 0031) | `repos/designer/` | — | `designer.digitalhome.cloud` (stage forwards to the Portal) | `repos/designer/CLAUDE.md` |
 | Modeler | `repos/modeler/` | 8002 | `modeler.digitalhome.cloud` | `repos/modeler/CLAUDE.md` |
 
 ## Platform Architecture
@@ -217,6 +217,9 @@ git checkout stage
   - 0023: An organisation's catalogue kept in step with Maker-5 article by article (`sync` switch, device-flow link, token in Secrets Manager, 15-minute run)
   - 0024: Every label is made in DHC (Portal BUILD → Labels: Maker-5's designer, symbols and queue copied; board labels built from the configuration graph; the pro edge prints none)
   - 0025: A home's spaces are designed in the Portal (`/spaces`: outline, guide, plan per level), by rules generated from the T-Box; ops into a planning option, the same for claude.ai's spatial tools; walls, doors and windows on the plan; the MCP at mcp.digitalhome.cloud
+  - 0029: An existing home is baselined on a phone (a capture link `/c/?k=`, room → function → device, photos into the vault) and claude.ai turns the walk into a baseline option (`capture_*`, `baseline_from_capture`)
+  - 0030: Circuits are designed in the Portal (`/circuits`, a block editor) and the single-line diagram is drawn there (`/diagram`) in D-LAB-5 frames designed on Labels; supersedes 0014
+  - 0031: The Designer app is retired: its addresses forward to the Portal (stage now, production after the promotion), the 3D A-Box viewer is dropped
 
 ## Deployment
 
