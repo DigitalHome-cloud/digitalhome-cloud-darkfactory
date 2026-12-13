@@ -5,6 +5,8 @@ umbrella repository, because they span the apps it checks out under `repos/`:
 
 - **`dhc-amplify-gen2`:** the shared Amplify Gen 2 backend in `repos/core`.
 - **`design-implement`:** implementing a Claude Design handoff in a real app.
+- **`dhc-tbox-reuse-first`:** before a new `dhc:` term, find it in Brick,
+  REC and 223P (`scripts/find_terms.py`); only the gaps become new terms.
 - **`dhc-ontology-explorer`:** the T-Box, and the curator flow that promotes
   terms into it.
 - **`dhc-build-blockly-elements-for-spatial-modeling`,

@@ -18,9 +18,10 @@ Trigger on any of:
 
 - **a feature needs a new or changed T-Box term** — a class, a property or an
   individual for `dhc-core.ttl` / `dhc-app-metadata.ttl`, whatever the task is
-  about (spaces, the electrical catalogue, templates, the MCP). Follow
-  "Adding terms for a feature" below: draft, then `--promote`. Never write
-  them into `schema/tbox/` by hand.
+  about (spaces, the electrical catalogue, templates, the MCP). First run
+  `dhc-tbox-reuse-first`: only what Brick, REC and 223P lack becomes a `dhc:`
+  term. Then follow "Adding terms for a feature" below: draft, then
+  `--promote`. Never write them into `schema/tbox/` by hand.
 - "promote class X to tbox" / "delete dhc:Foo" / "purge dhc:Bar everywhere"
 - "review annotations interactively" / "the explorer prompt for designView"
 - adding a new `owl:AnnotationProperty` under `dhc:` (it must land in
@@ -395,7 +396,7 @@ needs terms the T-Box does not have yet. Do it in this order, from
    `dhc:designView`, other app annotations) into
    `schema/draft/dhc-app-metadata.ttl`. `schema/draft/` is gitignored and
    may not exist yet: create it, and start each draft with the prefix header
-   shown above. Reuse an existing `dhc:` term, or a
+   shown above. Draft only the gaps `dhc-tbox-reuse-first` left: reuse an existing `dhc:` term, or a
    Brick/REC/223P one, before minting a new one; anchor classes to an upstream
    class (tests/tbox/core-schema.test.js checks the electrical anchors).
 2. **Promote every subject** — classes, properties *and* individuals; a class
