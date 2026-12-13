@@ -220,6 +220,7 @@ git checkout stage
   - 0029: An existing home is baselined on a phone (a capture link `/c/?k=`, room → function → device, photos into the vault) and claude.ai turns the walk into a baseline option (`capture_*`, `baseline_from_capture`)
   - 0030: Circuits are designed in the Portal (`/circuits`, a block editor) and the single-line diagram is drawn there (`/diagram`) in D-LAB-5 frames designed on Labels; supersedes 0014
   - 0031: The Designer app is retired: its addresses forward to the Portal (stage now, production after the promotion), the 3D A-Box viewer is dropped
+  - 0032: A home's network is designed in the Portal (`/network`) on Brick, REC and 223P with eight `dhc:` gap terms: addresses, links, a shelf or rack cabinet, the edge server as a planned slot, a reservation list for the router; the devops edge sends its LAN scan on request; inventory units matched to devices (`rec:assetTag`)
 
 ## Deployment
 
