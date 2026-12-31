@@ -1,6 +1,6 @@
 # ADR 0034: A home's photos, documents and drawings are a module of DHC
 
-Status: Proposed · 2026-12-31 · Extends ADR 0019, follows ADR 0033
+Status: Accepted · 2026-12-31 · Extends ADR 0019, follows ADR 0033
 
 ## Context
 
