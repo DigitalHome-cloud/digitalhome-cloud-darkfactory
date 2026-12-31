@@ -26,7 +26,8 @@ digitalhome-cloud-darkfactory/
   archive/               ← Historical files
 ```
 
-> The umbrella root has **no** `amplify/`, `package.json`, or `tsconfig.json` —
+> The umbrella root has **no** `amplify/` or `tsconfig.json`, and its
+> `package.json` is only for the docs site (see **Documentation**) —
 > the Amplify Gen 2 backend and its toolchain live in `repos/core` (moved there
 > to avoid two `amplify/` levels). See **Backend Ownership** below.
 
@@ -166,6 +167,8 @@ cd ../modeler && yarn develop            # 8002
 | `scripts/dev-stop-all.sh` | Stop all 3 dev servers started by `dev-start-all.sh` |
 | `scripts/status.sh` | Git status and recent log across all repos |
 | `scripts/pull-all.sh` | Git pull in each sub-repo |
+| `npm run docs` | The docs site on http://127.0.0.1:8793, built as docs.dlab5.net builds it, reloading on a change |
+| `npm run docs:check` | What must pass before the docs go to `main`: diagrams in step, site builds, nothing private in what is published |
 
 ## Working with Submodules
 
@@ -186,6 +189,15 @@ git checkout stage
 ```
 
 ## Documentation
+
+**Published:** `docs/adr/`, `docs/diagrams/`, `docs/ROADMAP.md` and
+`docs/site/landing.md` go to docs.dlab5.net/digitalhome/platform/. The
+pipeline of d-lab-5/d-lab-5.github.io builds them from this repo's **`main`**,
+every night. `scripts/{config,diagrams,site,check,ontology}.mjs` come from
+template-dlab5-shared, plus the `content` setting of `shared.json`; only
+`scripts/serve.mjs` is this repo's own. Specs, architecture and audits are not
+published.
+
 
 - `docs/architecture/` — Platform architecture (environment strategy, auth flow, Amplify backend integration, data model)
 - `docs/specs/` — Release specs (`vX.Y.Z.md`) and feature specs (`DH-SPEC-{NNN}_{slug}.md`). Key feature specs:
@@ -222,6 +234,7 @@ git checkout stage
   - 0031: The Designer app is retired: its addresses forward to the Portal (stage now, production after the promotion), the 3D A-Box viewer is dropped
   - 0032: A home's network is designed in the Portal (`/network`) on Brick, REC and 223P with eight `dhc:` gap terms: addresses, links, a shelf or rack cabinet, the edge server as a planned slot, a reservation list for the router; the devops edge sends its LAN scan on request; inventory units matched to devices (`rec:assetTag`)
   - 0033: One habitat in small modules (spaces, electrical, network, sanitary, garden, cellar) on one graph and one inventory; claude.ai proposes, only the Portal makes an option live; open vocabularies before new `dhc:` terms; old code retired step by step
+  - 0034 (proposed): A home's photos, documents and drawings are a module of DHC, grown from the vault with what the Mediathek has; the Mediathek and Maker-5 stay separate
 
 ## Deployment
 

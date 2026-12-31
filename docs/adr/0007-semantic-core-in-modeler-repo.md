@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. **Location superseded:** the ontology now lives in the core repo, under `schema/`.
 
 ## Date
 

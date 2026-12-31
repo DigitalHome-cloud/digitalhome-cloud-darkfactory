@@ -1,0 +1,21 @@
+{
+  "name": "@dlab5/digitalhome-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DigitalHome.Cloud's documentation site: build, check and local preview (scripts from template-dlab5-shared)",
+  "type": "module",
+  "license": "MIT AND CC-BY-4.0",
+  "scripts": {
+    "docs": "node scripts/serve.mjs",
+    "docs:check": "node scripts/check.mjs",
+    "docs:site": "node scripts/site.mjs",
+    "docs:diagrams": "node scripts/diagrams.mjs build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "marked": "18.1.3",
+    "n3": "2.13.12"
+  }
+}

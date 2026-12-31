@@ -1,0 +1,39 @@
+{
+  "product": "DigitalHome.Cloud",
+  "slug": "platform",
+  "domain": "digitalhome",
+  "description": "A home and its garden as one living model: spaces, electricity, network and inventory, designed with claude.ai and approved in the Portal.",
+  "repo": "DigitalHome-cloud/digitalhome-cloud-darkfactory",
+  "content": "docs",
+  "own_domain": "",
+  "app_repos": [
+    {
+      "repo": "DigitalHome-cloud/digitalhome-cloud-core",
+      "private": false
+    },
+    {
+      "repo": "DigitalHome-cloud/digitalhome-cloud-portal",
+      "private": false
+    },
+    {
+      "repo": "DigitalHome-cloud/digitalhome-cloud-modeler",
+      "private": false
+    },
+    {
+      "repo": "DigitalHome-cloud/digitalhome-pro-edge",
+      "private": false
+    },
+    {
+      "repo": "DigitalHome-cloud/digitalhome-devops-edge",
+      "private": false
+    }
+  ],
+  "languages": [
+    "en"
+  ],
+  "ontology": null,
+  "texts": {
+    "footer": "DigitalHome.Cloud by D-LAB-5",
+    "decisions": "Architecture Decision Records: what was decided for the platform, why, and what follows from it. Early decisions describe the platform as it was then; where a later one replaces them, their status says so."
+  }
+}

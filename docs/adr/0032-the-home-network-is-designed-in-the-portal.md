@@ -4,7 +4,7 @@ Status: Accepted · 2026-12-13
 
 ## Context
 
-A home's LAN is run by a router that DHC cannot reach. In the first home it is an Orange Belgium modem: its DHCP page keeps up to 32 static leases and has no API. Some devices set their own address (a CCU3, a powerline adapter with WiFi); one is reserved on the modem (a Hue bridge); everything else is dynamic.
+A home's LAN is run by a router that DHC cannot reach. In the first home it is the internet provider's modem: its DHCP page keeps up to 32 static leases and has no API. Some devices set their own address (a CCU3, a powerline adapter with WiFi); one is reserved on the modem (a Hue bridge); everything else is dynamic.
 
 Nothing in DHC recorded:
 

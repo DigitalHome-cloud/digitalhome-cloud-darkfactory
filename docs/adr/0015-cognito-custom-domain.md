@@ -4,7 +4,7 @@ Status: Accepted · 2026-05-09
 
 ## Context
 
-The Cognito User Pool (`eu-central-1_QTq7NVm2M`) had no Hosted UI domain attached. Each app's embedded `<Authenticator>` component handles email/password sign-in via the SDK directly, so a domain hadn't been needed yet.
+The Cognito User Pool (`<user-pool-id>`) had no Hosted UI domain attached. Each app's embedded `<Authenticator>` component handles email/password sign-in via the SDK directly, so a domain hadn't been needed yet.
 
 Two near-term needs change that:
 
@@ -25,7 +25,7 @@ Provisioning the domain now is the prerequisite for both. We do it without touch
 
 3. **Managed Login enabled (Hosted UI v2).** The console attachment defaulted to Cognito's new Managed Login (`Branding version: Managed login` in the console). Branding (logo, colors, custom CSS) is configurable via Cognito Console → Branding → Managed login styles, applied per app client. No code change needed.
 
-4. **DNS in Route 53.** Both records — the ACM validation CNAME and the delegation CNAME (`auth.digitalhome.cloud → d3f3u0naodepqd.cloudfront.net`) — live in the Route 53 hosted zone for `digitalhome.cloud`, alongside the existing `portal.` / `designer.` / `modeler.` subdomains.
+4. **DNS in Route 53.** Both records — the ACM validation CNAME and the delegation CNAME (`auth.digitalhome.cloud → <distribution>.cloudfront.net`) — live in the Route 53 hosted zone for `digitalhome.cloud`, alongside the existing `portal.` / `designer.` / `modeler.` subdomains.
 
 5. **`amplify_outputs.json` intentionally untouched.** The user requirement was "domain provisioned now, no client-side changes." When Google federation lands, that PR will use `backend.addOutput({ auth: { oauth: {...} } })` and re-propagate the outputs file to each app.
 
@@ -54,12 +54,12 @@ Provisioning the domain now is the prerequisite for both. We do it without touch
 aws cognito-idp describe-user-pool-domain \
   --domain auth.digitalhome.cloud \
   --region eu-central-1
-# Expect: Status=ACTIVE, CloudFrontDistribution=d3f3u0naodepqd.cloudfront.net,
+# Expect: Status=ACTIVE, CloudFrontDistribution=<distribution>.cloudfront.net,
 #         CustomDomainConfig.CertificateArn pointing at us-east-1.
 
 # Confirm DNS resolves to CloudFront
 dig +short auth.digitalhome.cloud
-# Expect: d3f3u0naodepqd.cloudfront.net. → AWS edge IPs.
+# Expect: <distribution>.cloudfront.net. → AWS edge IPs.
 
 # Confirm Cognito serves /oauth2/authorize on the custom domain
 curl -sI "https://auth.digitalhome.cloud/oauth2/authorize?client_id=<app-client-id>&response_type=code&scope=openid&redirect_uri=https://localhost"
@@ -70,7 +70,7 @@ curl -sI "https://auth.digitalhome.cloud/oauth2/authorize?client_id=<app-client-
 
 ## Related
 
-- AWS Console: Cognito → User Pools → `eu-central-1_QTq7NVm2M` → App Integration → Custom domain.
+- AWS Console: Cognito → User Pools → `<user-pool-id>` → App Integration → Custom domain.
 - Comments: `amplify/auth/resource.ts` lines 15–23 — already document the future Google-federation steps.
 - Skill: `plugin/skills/dhc-amplify-gen2/SKILL.md` section 4 — CDK escape-hatch patterns (relevant if/when this domain gets moved into IaC).
 - Prior ADRs: 0003 (Amplify Gen 2 backend), 0005 (Cognito auth with group-based access).
