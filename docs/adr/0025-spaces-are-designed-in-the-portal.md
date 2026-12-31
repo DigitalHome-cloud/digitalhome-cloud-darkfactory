@@ -1,6 +1,6 @@
 # ADR 0025: A home's spaces are designed in the Portal, by the ontology's rules
 
-Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address; several buildings, large outdoor areas with zones, the site plan)
+Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address; several buildings, large outdoor areas with zones, the site plan) · Amended 2026-12-31 (zones in rooms and over several rooms)
 
 ## Context
 
@@ -20,11 +20,17 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
      - **rooms:** their outlines, kept as `dhc:planGeometry`, with the area following as `dhc:floorAreaM2`;
      - **walls:** drawn from the outlines, not stored. An edge another room shares is an inner wall (12 cm); any other edge is an outer wall (25 cm);
      - **doors and windows** in the walls;
-     - **devices and points** located in each room, placed by dragging them inside it.
+     - **devices and points** located in each room, placed by dragging them inside it;
+     - **zones:** dashed outlines over the rooms. With the zone tool, a rectangle drawn over one room is a zone in it, and one drawn over several rooms spans them. A room's zones move with it.
 2. **The rules come from the T-Box, in one place.**
    - `dhc:offeredInSpaces true` marks the classes offered. A class's kind follows from its superclass (`rec:Site`, `rec:Building`, `rec:OutdoorSpace`, `rec:Level`, `rec:Room`).
    - A home holds buildings and outdoor areas, a building holds levels, and a level holds rooms. **An outdoor area holds outdoor areas, its zones**: a permaculture garden its beds, herb spiral, pond and compost area; a pool area its pool.
    - **A home may have several buildings.** Each building stands directly on the home, never inside an outdoor area: a greenhouse in the garden is a building on the site, its place shown on the site plan. A building in an area would be `rec:hasPart` between a `rec:OutdoorSpace` and a `rec:Building`, which REC does not have.
+   - **A zone (`rec:Zone`) is a part of a room set aside for a use, without walls of its own**, such as a workshop corner in a large basement. What has its own walls is a room. A zone stands:
+     - in one room (`rec:isPartOf` the room); or
+     - on a level, where it may span several of that level's rooms. The rooms are its `brick:hasPart`, one way, so each room's place stays its level. Brick's own zone is a space or a group of spaces.
+   - **A zone that gets walls becomes a room** of its level: the same node, with its name, outline and devices. The room it was in keeps its outline until a person changes it.
+   - A zone holds no zones and doesn't span levels. Its area is its own and isn't added to its rooms'.
    - A class's group is its nearest offered superclass. The guide uses it to tell outbuildings (`dhc:Outbuilding` and its subclasses) from houses.
    - A class's fields are the `dhc:` datatype properties whose domain is the class or one of its superclasses.
    - `repos/core/scripts/spatial-rules.mjs` generates `amplify/functions/spatial-shared/rules.generated.ts`; a test keeps the two in step.
@@ -40,7 +46,7 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
    - Doors and windows are REC's `rec:Door` and `rec:Window`, located in their room with `rec:locatedIn`. The older `dhc:Door` is not used.
 3. **Changes are ops, applied in the cloud.**
    - `spatial-shared/spatial.ts` reads a configuration graph as a tree and applies ops:
-     - for spaces: add, set, rename, retype, move, remove and geometry;
+     - for spaces: add, set, rename, retype, move, remove and geometry, and span for the rooms under a zone;
      - for devices and points: place;
      - for doors and windows: addOpening, moveOpening and removeOpening.
    - The ops are applied all or none. They touch only spatial triples and write `rec:hasPart` / `rec:isPartOf` both ways.
@@ -70,6 +76,7 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
 - **A pro edge publish replaces the whole configuration graph.** Levels, plans, doors and windows made in the Portal are lost on the next publish unless the edge reads the live configuration first. Until the pro edge pulls before it publishes, spaces are best designed before the electrical work is published from the edge, or published again from the Portal's variant.
 - The Designer's spatial view is no longer linked from the Portal.
 - A garden's equipment (irrigation valves, pumps, lights, a pool's pump and heater) is located in its area or zone with `rec:locatedIn`, like a room's devices, so the electrical design can reach it.
+- **What zones are for:** a device, a socket or a board can be located in a zone, so the electrical design and the walk can say "workshop" rather than "basement". Zones also say which rooms are lit, heated or watched together; the edges don't automate by zone yet. A circuit is not a zone: circuits and the norm's checks don't follow zones.
 - The site plan and the level plans are separate drawings: nothing aligns a building's footprint with its levels' rooms yet.
 - The plan is a sketch, not a building survey.
   - Walls are drawn from the outlines and stored nowhere: there are no `rec:Wall` nodes yet.
