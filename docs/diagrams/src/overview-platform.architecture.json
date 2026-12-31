@@ -4,7 +4,7 @@
   "meta": {
     "title": "How DigitalHome.Cloud fits together",
     "locale": "en",
-    "output": "docs/architecture/diagrams/overview-platform.html",
+    "output": "docs/diagrams/overview-platform.html",
     "quality_profile": "showcase"
   },
   "components": [
@@ -26,10 +26,10 @@
       "id": "portal",
       "type": "frontend",
       "label": "Portal",
-      "sublabel": "Fleet, Marketplace, /link",
+      "sublabel": "design, check, approve",
       "pos": [
         235,
-        130
+        255
       ],
       "size": [
         160,
@@ -37,13 +37,13 @@
       ]
     },
     {
-      "id": "designer",
-      "type": "frontend",
-      "label": "Designer",
-      "sublabel": "Blockly, NF C 15-100, 3D",
+      "id": "claude",
+      "type": "external",
+      "label": "claude.ai",
+      "sublabel": "asks, proposes",
       "pos": [
         235,
-        255
+        130
       ],
       "size": [
         160,
@@ -83,7 +83,7 @@
       "id": "appsync",
       "type": "backend",
       "label": "AppSync + Lambdas",
-      "sublabel": "GraphQL for the apps",
+      "sublabel": "GraphQL, MCP server",
       "pos": [
         470,
         255
@@ -126,7 +126,7 @@
       "id": "s3",
       "type": "database",
       "label": "S3",
-      "sublabel": "designs, A-Box, market",
+      "sublabel": "home graphs, files",
       "pos": [
         470,
         375
@@ -185,7 +185,6 @@
       "label": "Amplify Hosting: Gatsby sites",
       "wraps": [
         "portal",
-        "designer",
         "modeler"
       ]
     },
@@ -219,9 +218,9 @@
       "variant": "emphasis"
     },
     {
-      "id": "use-designer",
+      "id": "use-claude",
       "from": "people",
-      "to": "designer",
+      "to": "claude",
       "label": "HTTPS",
       "variant": "emphasis"
     },
@@ -235,13 +234,14 @@
       "id": "portal-api",
       "from": "portal",
       "to": "appsync",
-      "label": "GraphQL"
+      "label": "GraphQL",
+      "variant": "emphasis"
     },
     {
-      "id": "designer-api",
-      "from": "designer",
+      "id": "claude-api",
+      "from": "claude",
       "to": "appsync",
-      "label": "GraphQL",
+      "label": "MCP",
       "variant": "emphasis"
     },
     {
@@ -305,10 +305,10 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "Three web apps",
+      "title": "Two ways in",
       "items": [
-        "Portal: homes and their edges (Fleet), the marketplace, approving an edge at /link",
-        "Designer: the home's design in Blockly, checked against NF C 15-100",
+        "claude.ai proposes: it reads the home and saves planning options",
+        "Portal: view, correct, scan, print; only here an option goes live",
         "Modeler: the ontology, read-only for most"
       ]
     },

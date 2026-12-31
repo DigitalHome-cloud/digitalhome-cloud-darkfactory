@@ -26,7 +26,8 @@ digitalhome-cloud-darkfactory/
   archive/               ← Historical files
 ```
 
-> The umbrella root has **no** `amplify/`, `package.json`, or `tsconfig.json` —
+> The umbrella root has **no** `amplify/` or `tsconfig.json`, and its
+> `package.json` is only for the docs site (see **Documentation**) —
 > the Amplify Gen 2 backend and its toolchain live in `repos/core` (moved there
 > to avoid two `amplify/` levels). See **Backend Ownership** below.
 
@@ -38,7 +39,7 @@ Each sub-repo has its own `CLAUDE.md` with app-specific details. **Always read t
 |-----|------|------|----------------|-----------|
 | Core | `repos/core/` | — | — | `repos/core/CLAUDE.md` |
 | Portal | `repos/portal/` | 8000 | `portal.digitalhome.cloud` | `repos/portal/CLAUDE.md` |
-| Designer | `repos/designer/` | 8001 | `designer.digitalhome.cloud` | `repos/designer/CLAUDE.md` |
+| Designer (retired, ADR 0031) | `repos/designer/` | — | `designer.digitalhome.cloud` (stage forwards to the Portal) | `repos/designer/CLAUDE.md` |
 | Modeler | `repos/modeler/` | 8002 | `modeler.digitalhome.cloud` | `repos/modeler/CLAUDE.md` |
 
 ## Platform Architecture
@@ -166,6 +167,8 @@ cd ../modeler && yarn develop            # 8002
 | `scripts/dev-stop-all.sh` | Stop all 3 dev servers started by `dev-start-all.sh` |
 | `scripts/status.sh` | Git status and recent log across all repos |
 | `scripts/pull-all.sh` | Git pull in each sub-repo |
+| `npm run docs` | The docs site on http://127.0.0.1:8793, built as docs.dlab5.net builds it, reloading on a change |
+| `npm run docs:check` | What must pass before the docs go to `main`: diagrams in step, site builds, nothing private in what is published |
 
 ## Working with Submodules
 
@@ -186,6 +189,15 @@ git checkout stage
 ```
 
 ## Documentation
+
+**Published:** `docs/adr/`, `docs/diagrams/`, `docs/ROADMAP.md` and
+`docs/site/landing.md` go to docs.dlab5.net/digitalhome/platform/. The
+pipeline of d-lab-5/d-lab-5.github.io builds them from this repo's **`main`**,
+every night. `scripts/{config,diagrams,site,check,ontology}.mjs` come from
+template-dlab5-shared, plus the `content` setting of `shared.json`; only
+`scripts/serve.mjs` is this repo's own. Specs, architecture and audits are not
+published.
+
 
 - `docs/architecture/` — Platform architecture (environment strategy, auth flow, Amplify backend integration, data model)
 - `docs/specs/` — Release specs (`vX.Y.Z.md`) and feature specs (`DH-SPEC-{NNN}_{slug}.md`). Key feature specs:
@@ -212,6 +224,17 @@ git checkout stage
   - 0018: A home has one live configuration, planning options and legacy versions (`<homeId>-MMMM-mmmm`; a minted, meaningless `homeId`)
   - 0019: A home vault for photos and documents, grouped by configuration version
   - 0020: Two kinds of edge: a pro edge serves a person's homes (no home link), a devops edge one home
+  - 0021: A home's inventory on @dlab5/inventory (shared with Maker-5): one catalogue per rec:Organization, places down to the twin's rooms, DHC labels
+  - 0022: claude.ai reaches a person's homes and their twins as that person (MCP server in core, `dhc-claude` client)
+  - 0023: An organisation's catalogue kept in step with Maker-5 article by article (`sync` switch, device-flow link, token in Secrets Manager, 15-minute run)
+  - 0024: Every label is made in DHC (Portal BUILD → Labels: Maker-5's designer, symbols and queue copied; board labels built from the configuration graph; the pro edge prints none)
+  - 0025: A home's spaces are designed in the Portal (`/spaces`: outline, guide, plan per level), by rules generated from the T-Box; ops into a planning option, the same for claude.ai's spatial tools; walls, doors and windows on the plan; the MCP at mcp.digitalhome.cloud
+  - 0029: An existing home is baselined on a phone (a capture link `/c/?k=`, room → function → device, photos into the vault) and claude.ai turns the walk into a baseline option (`capture_*`, `baseline_from_capture`)
+  - 0030: Circuits are designed in the Portal (`/circuits`, a block editor) and the single-line diagram is drawn there (`/diagram`) in D-LAB-5 frames designed on Labels; supersedes 0014
+  - 0031: The Designer app is retired: its addresses forward to the Portal (stage now, production after the promotion), the 3D A-Box viewer is dropped
+  - 0032: A home's network is designed in the Portal (`/network`) on Brick, REC and 223P with eight `dhc:` gap terms: addresses, links, a shelf or rack cabinet, the edge server as a planned slot, a reservation list for the router; the devops edge sends its LAN scan on request; inventory units matched to devices (`rec:assetTag`)
+  - 0033: One habitat in small modules (spaces, electrical, network, sanitary, garden, cellar) on one graph and one inventory; claude.ai proposes, only the Portal makes an option live; open vocabularies before new `dhc:` terms; old code retired step by step
+  - 0034: A home's photos, documents and drawings are a module of DHC, grown from the vault with what the Mediathek has; the Mediathek and Maker-5 stay separate
 
 ## Deployment
 
