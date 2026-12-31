@@ -56,7 +56,11 @@ Brick already had most of them (`rec:EquipmentCollection`, `brick:ICT_Rack`,
       mounted device's room is its rack's room; a value that belongs to a
       product (a modem's 32 reservations) is the article's, in the catalogue,
       not the T-Box's.
-   6. Only then, **a `dhc:` term for the gap**.
+   6. **An open, published vocabulary** outside the baseline (darkfactory ADR
+      0033 lists candidates: SAREF4WATR and ifcOWL for water, GBIF, TAXREF and
+      Wikidata for plants, the GS1 Web Vocabulary for wine and beer). Check
+      that the term exists, that it is maintained, and its licence.
+   7. Only then, **a `dhc:` term for the gap**.
 
    A baseline property may be used without a declared domain or range, and it
    is not re-declared in `dhc-core.ttl`. Never subclass a baseline term just

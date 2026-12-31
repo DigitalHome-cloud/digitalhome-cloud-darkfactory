@@ -221,6 +221,7 @@ git checkout stage
   - 0030: Circuits are designed in the Portal (`/circuits`, a block editor) and the single-line diagram is drawn there (`/diagram`) in D-LAB-5 frames designed on Labels; supersedes 0014
   - 0031: The Designer app is retired: its addresses forward to the Portal (stage now, production after the promotion), the 3D A-Box viewer is dropped
   - 0032: A home's network is designed in the Portal (`/network`) on Brick, REC and 223P with eight `dhc:` gap terms: addresses, links, a shelf or rack cabinet, the edge server as a planned slot, a reservation list for the router; the devops edge sends its LAN scan on request; inventory units matched to devices (`rec:assetTag`)
+  - 0033: One habitat in small modules (spaces, electrical, network, sanitary, garden, cellar) on one graph and one inventory; claude.ai proposes, only the Portal makes an option live; open vocabularies before new `dhc:` terms; old code retired step by step
 
 ## Deployment
 

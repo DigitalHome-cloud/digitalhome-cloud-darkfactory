@@ -1,6 +1,6 @@
 # ADR 0022: claude.ai reaches a person's homes and their twins, as that person
 
-Status: Accepted · 2026-12-08
+Status: Accepted · 2026-12-08 · Amended 2026-12-31 by ADR 0033: no option is made live from a chat; `promote_option` is gone
 
 ## Context
 
