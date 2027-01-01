@@ -16,8 +16,8 @@ Two ways were weighed: plugins per data source, or letting the language model tr
    - In both cases core writes the graph, from ops, into a planning option. Nobody writes Turtle for spaces.
 2. **No plugin system.** One small module per country, `amplify/functions/cadastre-shared/` in core, each with the same result: parcels and outlines around an address, and the chosen ones as spatial ops. France is the first.
 3. **Offered by the home's country.** The Portal shows the Cadastre tab, and core answers, only for a home whose SmartHome ID begins with a country that is built in (`FR`).
-4. **The source for France** is the state's Géoplateforme: its address search and Parcellaire Express (PCI), under the Licence Ouverte 2.0. No key is needed. The page names the source. The address is sent there only when a person searches.
-5. **The person says which parcels are theirs.** Nothing is chosen from the address alone, because a rural address may be placed badly. They also say which building each outline is.
+4. **The source for France** is the state's Géoplateforme: its address search and Parcellaire Express (PCI), under the Licence Ouverte 2.0. No key is needed. The page names the source. The home's place is sent there when a person opens the Cadastre tab, and the page says so.
+5. **The person picks their parcels on a map.** It opens around the home: its own plot once it has one, else the address stored with the home. It can be dragged, and lies over IGN's aerial photo (BD ORTHO, same licence), which the browser loads itself. Nothing is chosen from the address alone, because a rural address may be placed badly. They also say which building each outline is.
 6. **Coordinates are never passed by a person or a chat.** Both name parcels and outlines, and core reads them from the source again. `cadastre` and `import_cadastre` are the chat's tools; typed-in parcels are refused.
 7. **Open terms only,** no new `dhc:` term:
    - the parcel: INSPIRE's `cp:CadastralParcel`, with its national reference and registered area;
