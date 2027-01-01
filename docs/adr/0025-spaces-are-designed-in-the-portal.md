@@ -1,6 +1,6 @@
 # ADR 0025: A home's spaces are designed in the Portal, by the ontology's rules
 
-Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address; several buildings, large outdoor areas with zones, the site plan) · Amended 2026-12-31 (zones in rooms and over several rooms)
+Status: Accepted · 2026-12-08 · Amended 2026-12-09 (devices and points on the plan, walls, doors and windows, the first configuration, making a variant live, the MCP's address; several buildings, large outdoor areas with zones, the site plan) · Amended 2026-12-31 (zones in rooms and over several rooms) · Amended 2027-01-01 (a number for every space)
 
 ## Context
 
@@ -69,6 +69,16 @@ The pro edge writes rooms as `rec:Room` with the level as text (`dhp:level`), no
      - An HTTP API with a regional custom domain carries every path to the function. Core's CDK makes the certificate and the records in the account's Route 53 zone, as for `stage-api`. Sandboxes keep the Function URL.
      - The Portal shows it under Settings → Link Claude AI, from the backend's `custom.mcp_url`.
 6. **The Blockly spatial workspace is retired for this.** It stays in `repos/core/blockly/` as a reference; its plan geometry was ported to the Portal (`src/spaces/plan.ts`).
+
+### Amended 2027-01-01: every space has a number
+
+Rooms, zones and outdoor areas have a number, `<floor>.<running number>`: `0.3` is a space on the ground floor, `-1.2` one in the basement.
+
+- **Where it is kept:** on the space, as `dct:identifier` (Dublin Core). REC and Brick have no term for it, and an open one exists, so no `dhc:` term was made.
+- **The floor** is the level's `dhc:levelNumber`; outdoor areas are on floor 0. A basement without a number becomes -1, a roof level the one above the highest. A space on any other floor without a number has none until the floor has.
+- **The running number** is the next one on that floor, counted over all buildings of the home. A name written with a number ("0.3 Salon") keeps it: it becomes the space's number.
+- **It stays.** It may be on a door label or in a note, so nothing is renumbered when a space is added or renamed. It changes only when the space moves to another floor, the floor gets another number, or a person changes it; two spaces then swap.
+- **No migration:** a graph without numbers is read with the ones its next change will write.
 
 ## Consequences
 

@@ -74,6 +74,23 @@ A walk is a way to enter information, at any time: taking stock, planning, build
 - A design walk takes wishes only, and no other walk takes them. A baseline is never made from wishes: claude.ai proposes them in a planning option and then marks the walk as taken.
 - Measurements are handed to claude.ai with the baseline. They don't change a drawn room by themselves.
 
+### Amended 2027-01-01: the steps, and the space itself
+
+What the steps of the loop mean:
+
+- **Observe is the as-is:** the baseline of an existing house. The walk improves the twin (the A-Box), shows where twin and house have drifted apart, and finds the terms the ontology (the T-Box) still lacks.
+- **Design is the to-be:** wishes, then scenarios and options (ADR 0036).
+- **Build** realises one or more scenarios.
+- **Run** operates the one that was chosen.
+
+Observe and Design come first; Build and Run get their own questions later.
+
+On every walk but a design walk, the first choice in a room is now **Space**: the space itself, with up to ten photos, three short videos (about a minute, at most 200 MB each), its size and notes. One entry per space; it is opened again to add more. It replaces the entry for measurements only.
+
+- A video's thumbnail is six stills of it, made on the phone. That is what claude.ai sees: it does not watch the video.
+- claude.ai is asked to say first where the walk and the twin differ, and to propose missing terms. Nothing compares them automatically yet.
+- Photos, videos and sizes are handed on with the baseline. They don't change a drawn room by themselves.
+
 ## Consequences
 
 - Anyone holding the link can add to that home's walk until the link expires or is withdrawn. They can't read or change anything else, so a link is shared like a key.
