@@ -67,7 +67,12 @@ A walk is a way to enter information, at any time: taking stock, planning, build
 - The Overview chooses the home in its centre. Each step (Observe, Design, Build, Run) opens its page or starts a walk: its QR code is shown in the step's own box.
 - A code is made when the button is pressed, never just by opening the page: it is a key to that home.
 - All walks are on their own page, `/walks`. Spaces links there with the open option's rooms.
-- The step names the walk. What the phone asks is still the same for every step, so every entry is a device that is there.
+- The walk keeps its step, and the phone asks accordingly:
+  - **Observe:** room → function → device, and a room's measurements in metres.
+  - **Design:** room → add, change, move or remove, in the person's own words, with photos.
+  - **Build and Run** have no questions of their own yet; they record devices that are there.
+- A design walk takes wishes only, and no other walk takes them. A baseline is never made from wishes: claude.ai proposes them in a planning option and then marks the walk as taken.
+- Measurements are handed to claude.ai with the baseline. They don't change a drawn room by themselves.
 
 ## Consequences
 
