@@ -236,6 +236,7 @@ published.
   - 0033: One habitat in small modules (spaces, electrical, network, sanitary, garden, cellar) on one graph and one inventory; claude.ai proposes, only the Portal makes an option live; open vocabularies before new `dhc:` terms; old code retired step by step
   - 0034: A home's photos, documents and drawings are a module of DHC, grown from the vault with what the Mediathek has; the Mediathek and Maker-5 stay separate
   - 0035: A home's plot comes from the official cadastre (France first, `cadastre-shared` in core, a Cadastre tab in `/spaces`), read by code, in INSPIRE, GeoSPARQL and REC terms; no plugin system
+  - 0036: To-be scenarios are planning options made from a template (`/scenarios`, `scenario-shared` in core), compared side by side (cost, building work, rules, wishes) and copied round by round; they follow the as-is while it is still recorded
 
 ## Deployment
 
