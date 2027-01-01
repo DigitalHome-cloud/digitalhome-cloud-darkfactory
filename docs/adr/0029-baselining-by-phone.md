@@ -60,6 +60,15 @@ The person doing it should not have to sign in on the phone. What they record is
    - `baseline_from_capture` writes the walk, plus what claude.ai adds, as ops into a **baseline** option. The ops are new rooms, devices, and end points on circuits. The walk is then taken. While the walk's source option is still open, it writes there.
 6. **A baseline is an option with `purpose: "baseline"`** (as opposed to `"design"`). Promoting it is unchanged: on the site, or with `promote_option` once the person says so. Promoting a baseline in a home without a configuration makes its first configuration. In a home that has one, it makes a new major version: the as-is.
 
+### Amended 2027-01-01: a walk starts anywhere
+
+A walk is a way to enter information, at any time: taking stock, planning, building, daily use. So it is no longer a part of Configurations.
+
+- The Overview chooses the home in its centre. Each step (Observe, Design, Build, Run) opens its page or starts a walk: its QR code is shown in the step's own box.
+- A code is made when the button is pressed, never just by opening the page: it is a key to that home.
+- All walks are on their own page, `/walks`. Spaces links there with the open option's rooms.
+- The step names the walk. What the phone asks is still the same for every step, so every entry is a device that is there.
+
 ## Consequences
 
 - Anyone holding the link can add to that home's walk until the link expires or is withdrawn. They can't read or change anything else, so a link is shared like a key.
